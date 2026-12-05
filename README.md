@@ -19,7 +19,12 @@ npm run build      # static site in ./out
 
 | Path | What |
 | --- | --- |
-| `app/page.tsx` | Page sections |
+| `app/page.tsx` | Homepage: previews of every section |
+| `app/{about,expertise,work,approach,industries,contact}/page.tsx` | In-depth inner pages |
+| `app/layout.tsx`, `app/template.tsx` | Shared shell (header, footer, backdrop) and page-enter fade |
+| `components/SmoothScroll.tsx` | Lenis smooth scrolling, parallax (`data-speed`), scroll progress, deep-link scrolling |
+| `components/Reveal.tsx`, `components/Words.tsx` | Scroll-triggered fade-ins, image unmasking, word-by-word headings |
+| `components/CardStrip.tsx` | Card row that glides left as you scroll (swipeable on touch) |
 | `app/globals.css` | Tailwind import, light/dark theme tokens, a few custom effects |
 | `components/ui.tsx` | Shared Tailwind class recipes and small UI pieces |
 | `lib/content.ts` | Services, work, process, industries copy |

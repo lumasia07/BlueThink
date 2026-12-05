@@ -12,6 +12,10 @@ declare -A photos=(
   [aerial_city]="https://images.pexels.com/photos/4385247/pexels-photo-4385247.jpeg"
   [mountain_sunset]="https://images.pexels.com/photos/38409470/pexels-photo-38409470/free-photo-of-vibrant-sunset-over-majestic-mountains.jpeg"
   [glass_tower]="https://images.pexels.com/photos/2040476/pexels-photo-2040476.jpeg"
+  [conference_stage]="https://images.pexels.com/photos/9275222/pexels-photo-9275222.jpeg"
+  [drone_flight]="https://images.pexels.com/photos/28861949/pexels-photo-28861949/free-photo-of-drone-in-flight-over-snowy-mountains.jpeg"
+  [creator_filming]="https://images.pexels.com/photos/8360497/pexels-photo-8360497.jpeg"
+  [coastal_resort]="https://images.pexels.com/photos/39480610/pexels-photo-39480610/free-photo-of-aerial-view-of-malia-beachfront-hotels-and-mediterranean-sea.jpeg"
 )
 
 for name in "${!photos[@]}"; do

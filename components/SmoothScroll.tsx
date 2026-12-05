@@ -1,0 +1,73 @@
+"use client";
+
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import Lenis from "lenis";
+
+/**
+ * Site-wide motion driver:
+ *  - Lenis inertial smooth scrolling (skipped for reduced-motion users)
+ *  - parallax for any element with data-speed="0.1" (positive = slower than scroll)
+ *  - --scroll-progress (0–1) on <html> for the header progress bar
+ */
+let lenis: Lenis | null = null;
+
+export default function SmoothScroll() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) {
+      lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -100 } });
+    }
+    let frame = 0;
+    const tick = (t: number) => {
+      lenis?.raf(t);
+      update();
+      frame = requestAnimationFrame(tick);
+    };
+
+    const update = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      document.documentElement.style.setProperty("--scroll-progress", String(max > 0 ? scrollY / max : 0));
+      if (reduce) return;
+      document.querySelectorAll<HTMLElement>("[data-speed]").forEach((el) => {
+        const speed = Number(el.dataset.speed) || 0;
+        const r = el.parentElement!.getBoundingClientRect();
+        const offset = r.top + r.height / 2 - innerHeight / 2;
+        el.style.transform = `translate3d(0, ${(offset * speed).toFixed(1)}px, 0)`;
+      });
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+      lenis?.destroy();
+      lenis = null;
+    };
+  }, []);
+
+  // New page: start at the top (or at the hash target).
+  useEffect(() => {
+    if (location.hash) {
+      // Deep link (e.g. /industries/#hospitality): glide to the section once the page has laid out.
+      const id = decodeURIComponent(location.hash.slice(1));
+      const t = setTimeout(() => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (lenis) lenis.scrollTo(el, { offset: -100, duration: 1.4 });
+        else el.scrollIntoView();
+      }, 250);
+      return () => clearTimeout(t);
+    }
+    if (lenis) {
+      lenis.stop();
+      lenis.scrollTo(0, { immediate: true, force: true });
+      lenis.start();
+    } else {
+      scrollTo(0, 0);
+    }
+  }, [pathname]);
+
+  return null;
+}

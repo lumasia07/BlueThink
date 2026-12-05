@@ -65,15 +65,134 @@
 
 /* ---- pieces that are clearer as plain CSS than as utilities ---- */
 
-/* Scroll reveal (toggled by components/Reveal.tsx) */
+/* ---- Scroll reveals (toggled by components/Reveal.tsx) ----
+   Entrance uses `transform`/`opacity`/`filter` with a per-item --d delay;
+   hover effects use `translate`/`scale`, so they stay instant. */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+  transform: translateY(36px);
+  filter: blur(8px);
+  transition:
+    opacity 1s var(--ease-out-expo) var(--d, 0ms),
+    transform 1s var(--ease-out-expo) var(--d, 0ms),
+    filter 1s var(--ease-out-expo) var(--d, 0ms),
+    translate 0.5s var(--ease-out-expo),
+    scale 0.5s var(--ease-out-expo),
+    background-color 0.35s,
+    box-shadow 0.5s,
+    border-color 0.35s;
 }
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+  filter: none;
+}
+
+.reveal-img {
+  clip-path: inset(14% 10% 14% 10% round 28px);
+  transition: clip-path 1.3s var(--ease-out-expo) var(--d, 0ms);
+}
+.reveal-img img {
+  scale: 1.25;
+  transition: scale 1.6s var(--ease-out-expo) var(--d, 0ms);
+}
+.reveal-img.is-visible {
+  clip-path: inset(0 0 0 0 round 24px);
+}
+.reveal-img.is-visible img {
+  scale: 1;
+}
+
+.words .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.words .w > span {
+  display: inline-block;
+  transform: translateY(105%) rotate(4deg);
+  transform-origin: left bottom;
+  transition: transform 1s var(--ease-out-expo);
+}
+.words.is-visible .w > span {
+  transform: none;
+}
+
+/* Above the fold (.hero-in): animate with pure CSS so nothing waits for JavaScript */
+.hero-in .reveal {
+  animation: revealIn 1s var(--ease-out-expo) var(--d, 0ms) both;
+}
+.hero-in .words .w > span {
+  animation: wordIn 1s var(--ease-out-expo) both;
+}
+.hero-in .reveal-img {
+  animation: imgIn 1.3s var(--ease-out-expo) 0.2s both;
+}
+@keyframes revealIn {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes wordIn {
+  from {
+    transform: translateY(105%) rotate(4deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes imgIn {
+  from {
+    clip-path: inset(14% 10% 14% 10% round 28px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 24px);
+  }
+}
+.hero-in .reveal-img img {
+  scale: 1;
+}
+
+/* Page enter (app/template.tsx) */
+.page-enter {
+  animation: pageIn 0.8s var(--ease-out-expo) both;
+}
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* Endless marquee */
+.marquee {
+  animation: marquee 32s linear infinite;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 /* Soft gradient backdrop behind the floating panels */
@@ -133,8 +252,12 @@ dialog::backdrop {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal {
+  .reveal,
+  .reveal-img,
+  .words .w > span {
     opacity: 1;
     transform: none;
+    filter: none;
+    clip-path: none;
   }
 }
