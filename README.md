@@ -1,6 +1,6 @@
 # BlueThink — The Art of Limitless
 
-Website for BlueThink, a Nairobi-based strategic communications and creative production house.
+Website for BlueThink, a strategic communications and creative production house.
 
 - **Next.js** (App Router) with static export (`output: "export"`)
 - **Tailwind CSS v4** for styling; **Outfit** for UI and headings, **Montserrat** (the logo typeface) for the wordmark
@@ -25,7 +25,7 @@ npm run build      # static site in ./out
 | `lib/content.ts` | Services, work, process, industries copy |
 | `components/` | Header, theme toggle, logo, accordion, inquiry form |
 | `public/brand/` | Transparent logo marks for light/dark (built by `npm run logos` from `scripts/logo-source.jpg`) |
-| `public/images/` | Site imagery |
+| `public/images/` | Site photos from Pexels (free under the [Pexels License](https://www.pexels.com/license/)); re-download with `bash scripts/fetch-photos.sh` |
 
 ## Deploy notes
 
@@ -35,4 +35,5 @@ The base path is `/BlueThink` when built in GitHub Actions. For a custom domain,
 
 - Connect the inquiry form to a real endpoint (it currently prepares a copyable summary and sends nothing).
 - Add verified contact details, socials, privacy policy and terms.
-- Replace concept imagery with approved BlueThink work.
+- Confirm the business location; the site is location-neutral until then.
+- Replace stock photos with approved BlueThink work when available.

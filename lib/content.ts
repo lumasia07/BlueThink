@@ -52,8 +52,8 @@ export const services = [
 
 export const work = [
   {
-    img: "/images/film_production.webp",
-    alt: "Professional crew producing an executive interview",
+    img: "/images/film_crew.webp",
+    alt: "Film crew operating a cinema camera on a city street",
     index: "01 / Motion",
     kicker: "Executive & institutional storytelling",
     title: "Ideas, brought to life in motion.",
@@ -61,16 +61,16 @@ export const work = [
     wide: true,
   },
   {
-    img: "/images/photography_story.webp",
-    alt: "Photographer creating a professional editorial portrait",
+    img: "/images/photographer_studio.webp",
+    alt: "Photographer directing a model during a studio portrait session",
     index: "02 / Image",
     kicker: "Portrait & editorial photography",
     title: "Character in a single frame.",
     tags: "People · Places · Purpose",
   },
   {
-    img: "/images/aerial_infrastructure.webp",
-    alt: "Aerial view of urban development and infrastructure at sunset",
+    img: "/images/aerial_city.webp",
+    alt: "Aerial view of a city at sunset",
     index: "03 / Perspective",
     kicker: "Property & infrastructure",
     title: "The bigger picture, revealed.",

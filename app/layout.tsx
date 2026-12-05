@@ -22,13 +22,13 @@ const montserrat = Montserrat({
 export const metadata: Metadata = {
   title: "BlueThink | Strategic Communications & Creative Production",
   description:
-    "BlueThink is a Nairobi-based strategic communications and creative production house integrating public relations, digital communications, photography, film and aerial media.",
+    "BlueThink is a strategic communications and creative production house integrating public relations, digital communications, photography, film and aerial media.",
   icons: { icon: asset("/icon.png"), apple: asset("/icon.png") },
   openGraph: {
     title: "BlueThink — The Art of Limitless",
     description: "Strategic thinking. Creative excellence. Meaningful influence.",
     type: "website",
-    images: [asset("/images/hero_nairobi_creative-1200.webp")],
+    images: [asset("/images/team_meeting.webp")],
   },
 };
 
@@ -49,8 +49,6 @@ const jsonLd = {
   slogan: "The Art of Limitless",
   description:
     "Strategic communications and creative production house integrating public relations, digital communications, photography, film and aerial media.",
-  address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
-  areaServed: "Africa",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -11,8 +11,8 @@ import { differences, industries, process, services, work } from "@/lib/content"
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 
 const stripImages: Record<number, string> = {
-  0: "/images/strategy_boardroom.webp",
-  3: "/images/film_production.webp",
+  0: "/images/team_meeting.webp",
+  3: "/images/film_crew.webp",
 };
 const stripTags = ["Strategy", "Digital", "Image", "Motion", "Perspective"];
 
@@ -79,7 +79,7 @@ export default function Home() {
               <div aria-hidden="true" className="relative mx-auto h-[340px] w-full max-w-[420px] sm:h-[420px]">
                 <div className="absolute right-4 top-0 h-[78%] w-[62%] overflow-hidden rounded-sm shadow-[0_30px_60px_-30px_rgba(10,40,80,0.5)] [transform:perspective(900px)_rotateY(-14deg)]">
                   <img
-                    src={asset("/images/african_landscape_detail.webp")}
+                    src={asset("/images/glass_tower.webp")}
                     alt=""
                     className="size-full object-cover opacity-90 saturate-[0.6]"
                   />
@@ -150,8 +150,8 @@ export default function Home() {
             <div className="mt-12 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
               <figure className="reveal relative min-h-[320px] overflow-hidden rounded-3xl">
                 <img
-                  src={asset("/images/strategy_boardroom.webp")}
-                  alt="Communications strategists collaborating around a campaign table"
+                  src={asset("/images/team_meeting.webp")}
+                  alt="Team collaborating around a whiteboard in a modern office"
                   loading="lazy"
                   className="absolute inset-0 size-full object-cover transition duration-[1.2s] hover:scale-105"
                 />
@@ -275,8 +275,8 @@ export default function Home() {
           {/* ───────── QUOTE ───────── */}
           <section aria-label="Philosophy" className="relative grid min-h-[70vh] place-items-center overflow-hidden rounded-[28px] p-8 text-white">
             <img
-              src={asset("/images/african_landscape_detail.webp")}
-              alt="Layered East African landscape beneath a glowing horizon"
+              src={asset("/images/mountain_sunset.webp")}
+              alt="Mountain silhouettes beneath a glowing sunset sky"
               loading="lazy"
               className="absolute inset-0 -z-10 size-full object-cover"
             />
@@ -378,9 +378,9 @@ export default function Home() {
                   Tell us what you are working toward. We’ll help frame the opportunity and explore what is possible.
                 </p>
                 <div className="reveal mt-10 border-t border-line pt-6">
-                  <p className="text-[13px] text-muted">Studio base</p>
-                  <p className="mt-1 text-2xl tracking-tight">Nairobi, Kenya</p>
-                  <p className="mt-1 text-[13px] text-muted">Working across Africa &amp; beyond</p>
+                  <p className="text-[13px] text-muted">How we engage</p>
+                  <p className="mt-1 text-2xl tracking-tight">Projects, campaigns &amp; partnerships</p>
+                  <p className="mt-1 text-[13px] text-muted">Scaled to the assignment, from focused briefs to long-term work</p>
                 </div>
               </div>
               <InquiryForm />
@@ -412,9 +412,7 @@ export default function Home() {
                   <a key={label} href={href} className="text-ink/80 transition hover:text-ink">
                     {label}
                   </a>
-                ))}
-                {col.title === "Connect" && <span className="text-ink/80">Nairobi, Kenya</span>}
-              </div>
+                ))}              </div>
             ))}
           </div>
           <div className="flex flex-col justify-between gap-2 border-t border-line pt-6 text-[13px] text-muted sm:flex-row">
