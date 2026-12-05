@@ -1,8 +1,8 @@
 name: Deploy to GitHub Pages
 
+# Manual for now: the site is published from the gh-pages branch with `npm run deploy`.
+# To deploy from Actions instead, restore the push trigger and set Pages source to "GitHub Actions".
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

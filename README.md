@@ -5,7 +5,7 @@ Website for BlueThink, a Nairobi-based strategic communications and creative pro
 - **Next.js** (App Router) with static export (`output: "export"`)
 - **Montserrat** — the logo typeface — loaded through `next/font`
 - **Light & dark mode**: follows the system on first visit, toggle in the header, choice saved in `localStorage`
-- Deployed to **GitHub Pages** by `.github/workflows/deploy.yml` on every push to `main`
+- Live at **https://lumasia07.github.io/BlueThink/**, served by GitHub Pages from the `gh-pages` branch. Publish changes with `npm run deploy`
 
 ## Develop
 
