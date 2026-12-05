@@ -1,17 +1,14 @@
-import { asset } from "@/lib/asset";
+import { Mark } from "./ui";
 
-export default function Logo({ compact = false }: { compact?: boolean }) {
+export default function Logo() {
   return (
-    <span className="logo">
-      <span className="logo-mark" aria-hidden="true">
-        <img className="only-light" src={asset("/brand/mark-light.png")} alt="" width={40} height={38} />
-        <img className="only-dark" src={asset("/brand/mark-dark.png")} alt="" width={40} height={38} />
-      </span>
-      <span className="logo-type">
-        <span className="logo-word">
-          <span className="blue">Blue</span>Think
+    <span className="inline-flex items-center gap-3">
+      <Mark className="h-11 w-auto" />
+      <span className="flex flex-col leading-none">
+        <span className="font-logo text-2xl font-bold tracking-[-0.03em]">
+          <span className="text-accent">Blue</span>Think
         </span>
-        {!compact && <span className="logo-tag">The Art of Limitless</span>}
+        <span className="mt-1.5 text-[10px] uppercase tracking-[0.26em] text-muted">The Art of Limitless</span>
       </span>
     </span>
   );

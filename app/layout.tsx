@@ -1,14 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat } from "next/font/google";
+import { Montserrat, Outfit } from "next/font/google";
 import { asset } from "@/lib/asset";
 import "./globals.css";
 
-// Montserrat: the geometric sans that matches the BlueThink logotype.
+// Outfit: clean geometric UI/display face used across the site.
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-outfit",
+  display: "swap",
+});
+
+// Montserrat: matches the BlueThink logotype; used for the wordmark only.
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  style: ["normal", "italic"],
-  variable: "--font-brand",
+  weight: ["600", "700"],
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -27,8 +34,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f9fc" },
-    { media: "(prefers-color-scheme: dark)", color: "#050b16" },
+    { media: "(prefers-color-scheme: light)", color: "#e8f1f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#06090e" },
   ],
 };
 
@@ -48,12 +55,12 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={montserrat.variable} suppressHydrationWarning>
+    <html lang="en" className={`${outfit.variable} ${montserrat.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body>{children}</body>
+      <body className="bg-page font-sans text-ink antialiased">{children}</body>
     </html>
   );
 }

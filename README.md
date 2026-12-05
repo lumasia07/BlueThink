@@ -3,7 +3,7 @@
 Website for BlueThink, a Nairobi-based strategic communications and creative production house.
 
 - **Next.js** (App Router) with static export (`output: "export"`)
-- **Montserrat** — the logo typeface — loaded through `next/font`
+- **Tailwind CSS v4** for styling; **Outfit** for UI and headings, **Montserrat** (the logo typeface) for the wordmark
 - **Light & dark mode**: follows the system on first visit, toggle in the header, choice saved in `localStorage`
 - Live at **https://lumasia07.github.io/BlueThink/**, served by GitHub Pages from the `gh-pages` branch. Publish changes with `npm run deploy`
 
@@ -20,7 +20,8 @@ npm run build      # static site in ./out
 | Path | What |
 | --- | --- |
 | `app/page.tsx` | Page sections |
-| `app/globals.css` | Design system, light/dark tokens |
+| `app/globals.css` | Tailwind import, light/dark theme tokens, a few custom effects |
+| `components/ui.tsx` | Shared Tailwind class recipes and small UI pieces |
 | `lib/content.ts` | Services, work, process, industries copy |
 | `components/` | Header, theme toggle, logo, accordion, inquiry form |
 | `public/brand/` | Transparent logo marks for light/dark (built by `npm run logos` from `scripts/logo-source.jpg`) |

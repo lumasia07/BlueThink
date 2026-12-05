@@ -1,22 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-type Theme = "light" | "dark";
+import { iconBtn } from "./ui";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme | null>(null);
-
-  useEffect(() => {
-    setTheme((document.documentElement.dataset.theme as Theme) || "dark");
-  }, []);
-
   const toggle = () => {
-    const next: Theme = theme === "dark" ? "light" : "dark";
+    const root = document.documentElement;
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
     const apply = () => {
-      document.documentElement.dataset.theme = next;
+      root.dataset.theme = next;
       localStorage.setItem("bt-theme", next);
-      setTheme(next);
     };
     const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
     if (doc.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -26,16 +18,16 @@ export default function ThemeToggle() {
     }
   };
 
-  const label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+  const svg = "absolute size-[18px] fill-none stroke-current stroke-[1.6] [stroke-linecap:round] transition duration-500";
 
   return (
-    <button className="theme-toggle" type="button" onClick={toggle} aria-label={label} title={label}>
-      <svg className="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="4.5" />
-        <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+    <button className={iconBtn} type="button" onClick={toggle} aria-label="Toggle light and dark mode" title="Toggle theme">
+      <svg className={`icon-sun ${svg}`} viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
       </svg>
-      <svg className="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+      <svg className={`icon-moon ${svg}`} viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
       </svg>
     </button>
   );
