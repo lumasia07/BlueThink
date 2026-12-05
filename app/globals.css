@@ -45,8 +45,8 @@
 }
 
 @layer base {
+  /* No CSS smooth scrolling: Lenis (components/SmoothScroll.tsx) owns smooth scrolling. */
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 100px;
   }
   body {

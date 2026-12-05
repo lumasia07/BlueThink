@@ -52,21 +52,26 @@ export default function SmoothScroll() {
     if (location.hash) {
       // Deep link (e.g. /industries/#hospitality): glide to the section once the page has laid out.
       const id = decodeURIComponent(location.hash.slice(1));
-      const t = setTimeout(() => {
+      const glide = (immediate: boolean) => {
         const el = document.getElementById(id);
         if (!el) return;
-        if (lenis) lenis.scrollTo(el, { offset: -100, duration: 1.4 });
-        else el.scrollIntoView();
-      }, 250);
-      return () => clearTimeout(t);
+        const y = el.getBoundingClientRect().top + scrollY - 100;
+        if (Math.abs(el.getBoundingClientRect().top - 100) < 8) return;
+        if (lenis) lenis.scrollTo(y, immediate ? { immediate: true, force: true } : { duration: 1.2, force: true });
+        else scrollTo(0, y);
+      };
+      const t1 = setTimeout(() => glide(false), 300);
+      const t2 = setTimeout(() => glide(false), 1700); // correct for late layout shifts
+      return () => {
+        clearTimeout(t1);
+        clearTimeout(t2);
+      };
     }
-    if (lenis) {
-      lenis.stop();
-      lenis.scrollTo(0, { immediate: true, force: true });
-      lenis.start();
-    } else {
-      scrollTo(0, 0);
-    }
+    // Run after Next.js' own post-navigation scroll so the new page always opens at the top.
+    const toTop = () => (lenis ? lenis.scrollTo(0, { immediate: true, force: true }) : scrollTo(0, 0));
+    toTop();
+    const f = requestAnimationFrame(() => requestAnimationFrame(toTop));
+    return () => cancelAnimationFrame(f);
   }, [pathname]);
 
   return null;
